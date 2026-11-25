@@ -193,28 +193,21 @@ services:
       TZ: "$TZ"
     volumes:
       - ./services/consul/consul.json:/consul/config/consul.json:ro
-      - ./services/consul/certs/:/consul/config/certs/:ro
       - ./logs/consul/:/consul/logs/:rw
       - ./data/consul:/consul/data:rw
     command:
       [
         "consul",
         "agent",
-        "-server",
-        "-bootstrap",
-        "-data-dir",
-        "/consul",
-        "-ui",
-        "-bind",
-        "127.0.0.1",
-        "-client",
-        "0.0.0.0",
+        "-config-file=/consul/config/consul.json",
+        "-data-dir=/consul/data",
       ]
     healthcheck:
       test: ["CMD", "consul", "members"]
       interval: 15s
       timeout: 5s
       retries: 3
+      start_period: 15s
     networks:
       - default
 
